@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Screen Guard: Privacy Filter</string>
+    <string name="app_name" translatable="false">VietLingua • Anh &amp; Trung</string>
     <string name="empty" translatable="false" />
 
     <string name="Go_to_setting">Go to setting</string>
@@ -94,4 +94,5 @@
     <string name="opacity">Opacity</string>
     <string name="both_left_amp_right"><![CDATA[Both (Left & Right)]]></string>
     <string name="share">Share</string>
+    <string name="widget_reminder_description">Nhắc nhở học Tiếng Anh &amp; Tiếng Trung theo khung giờ mỗi ngày kèm từ vựng gợi ý.</string>
 </resources>

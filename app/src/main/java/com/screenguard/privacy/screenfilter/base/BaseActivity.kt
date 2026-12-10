@@ -59,36 +59,10 @@ abstract class BaseActivity<VM : ViewModel, T : ViewBinding> : AppCompatActivity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         SystemUtil.setLocale(this)
-        hideNavigationBar()
-
         super.onCreate(savedInstanceState)
         binding = getViewDataBinding()
         setContentView(binding.root)
         viewModel = ViewModelProvider(this, ViewModelFactory.Factory)[createViewModel()]
-
-          networkReceiver = NetworkReceiver {
-              if (!it) {
-                  showActivityCustom(NoInternetActivity::class.java, null)
-              } else {
-                  if (this is NoInternetActivity && intent?.extras?.getString(Constants.ScreenKey.SCREEN) != Constants.ScreenKey.SPLASH_ACTIVITY) {
-                      finish()
-                  } else if (this is NoInternetActivity && intent?.extras?.getString(Constants.ScreenKey.SCREEN) == Constants.ScreenKey.SPLASH_ACTIVITY) {
-                      val myIntent = Intent(this, SplashActivity::class.java)
-                      myIntent.flags =
-                          Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
-                      startActivity(myIntent)
-                  }
-              }
-          }
-          if (Build.VERSION.SDK_INT > Build.VERSION_CODES.TIRAMISU) {
-              registerReceiver(
-                  networkReceiver,
-                  IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"),
-                  RECEIVER_EXPORTED
-              )
-          } else {
-              registerReceiver(networkReceiver, IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"))
-          }
 
         onBackPressedDispatcher.addCallback(this) {
             handleBackLogic()
@@ -124,7 +98,12 @@ abstract class BaseActivity<VM : ViewModel, T : ViewBinding> : AppCompatActivity
 
     override fun onDestroy() {
         super.onDestroy()
-        unregisterReceiver(networkReceiver)
+        networkReceiver?.let {
+            try {
+                unregisterReceiver(it)
+            } catch (_: Exception) {
+            }
+        }
         SplashActivity.Companion.installStateUpdatedListener?.let { SplashActivity.Companion.appUpdateManager?.unregisterListener(it) }
     }
 

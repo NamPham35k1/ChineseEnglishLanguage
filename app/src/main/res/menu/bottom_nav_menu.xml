@@ -2,18 +2,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/homeFragment"
-        android:icon="@drawable/state_ic_home"
-        android:title="@string/home" />
+        android:icon="@drawable/ic_vl_learn"
+        android:title="Học tập" />
     <item
         android:id="@+id/compareFragment"
-        android:icon="@drawable/state_ic_compare"
-        android:title="Protect" />
+        android:icon="@drawable/ic_vl_chat"
+        android:title="Giao tiếp" />
     <item
         android:id="@+id/toolFragment"
-        android:icon="@drawable/state_ic_tool"
-        android:title="Pattern" />
+        android:icon="@drawable/ic_vl_practice"
+        android:title="Luyện tập" />
     <item
         android:id="@+id/settingsFragment"
-        android:icon="@drawable/state_ic_setting"
-        android:title="@string/setting" />
+        android:icon="@drawable/ic_vl_progress"
+        android:title="Tiến độ" />
 </menu>

@@ -112,4 +112,34 @@
     <color name="color_444444">#444444</color>
     <color name="color_item_dark">#1F1F1F</color>
 
+    <!-- VietLingua Modern Light Theme Palette -->
+    <color name="vl_bg">#F7F9FC</color>
+    <color name="vl_surface">#FFFFFF</color>
+    <color name="vl_surface_alt">#F1F5F9</color>
+    <color name="vl_border">#E2E8F0</color>
+    <color name="vl_text_primary">#1E293B</color>
+    <color name="vl_text_secondary">#64748B</color>
+    <color name="vl_text_muted">#94A3B8</color>
+
+    <color name="vl_green">#58CC02</color>
+    <color name="vl_green_dark">#46A302</color>
+    <color name="vl_green_soft">#EAF9DB</color>
+
+    <color name="vl_blue">#1CB0F6</color>
+    <color name="vl_blue_dark">#1899D6</color>
+    <color name="vl_blue_soft">#E5F6FF</color>
+
+    <color name="vl_orange">#FF9600</color>
+    <color name="vl_orange_dark">#E08000</color>
+    <color name="vl_orange_soft">#FFF4E0</color>
+
+    <color name="vl_red">#FF4B4B</color>
+    <color name="vl_red_soft">#FFE8E8</color>
+
+    <color name="vl_purple">#CE82FF</color>
+    <color name="vl_purple_soft">#F5E9FF</color>
+
+    <color name="vl_teal">#00CD9C</color>
+    <color name="vl_teal_soft">#E0FBF4</color>
+
 </resources>

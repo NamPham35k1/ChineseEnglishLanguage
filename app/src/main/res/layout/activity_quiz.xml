@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/vl_bg"
+    android:orientation="vertical">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="12dp">
+
+        <ImageButton
+            android:id="@+id/icBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Quay lại"
+            android:src="@drawable/ic_vl_back"
+            app:tint="@color/vl_text_primary" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressQuiz"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_weight="1"
+            android:max="100"
+            android:progress="10"
+            app:indicatorColor="@color/vl_blue"
+            app:trackColor="@color/vl_border"
+            app:trackCornerRadius="8dp"
+            app:trackThickness="10dp" />
+
+        <TextView
+            android:id="@+id/tvQuizCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lato_bold"
+            android:paddingEnd="8dp"
+            android:text="1 / 8"
+            android:textColor="@color/vl_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Quiz Body -->
+    <ScrollView
+        android:id="@+id/layoutQuizContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvQuestionType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_vl_pill_soft"
+                android:fontFamily="@font/lato_bold"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:text="Chọn nghĩa tiếng Việt đúng"
+                android:textColor="@color/vl_blue_dark"
+                android:textSize="12sp" />
+
+            <!-- Prompt Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/vl_surface"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/vl_border"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="22dp">
+
+                    <TextView
+                        android:id="@+id/tvPromptMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lato_bold"
+                        android:gravity="center"
+                        android:text="你好"
+                        android:textColor="@color/vl_text_primary"
+                        android:textSize="32sp" />
+
+                    <TextView
+                        android:id="@+id/tvPromptSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="nǐ hǎo"
+                        android:textColor="@color/vl_blue_dark"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuizSpeak"
+                        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="🔊 Nghe phát âm"
+                        android:textAllCaps="false"
+                        android:textColor="@color/vl_blue_dark"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/vl_blue_soft"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 4 Option Buttons -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOption0"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/lato_bold"
+                android:gravity="start|center_vertical"
+                android:minHeight="54dp"
+                android:paddingHorizontal="16dp"
+                android:text="Đáp án A"
+                android:textAllCaps="false"
+                android:textColor="@color/vl_text_primary"
+                android:textSize="15sp"
+                app:backgroundTint="@color/vl_surface"
+                app:cornerRadius="16dp"
+                app:strokeColor="@color/vl_border"
+                app:strokeWidth="1.5dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOption1"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/lato_bold"
+                android:gravity="start|center_vertical"
+                android:minHeight="54dp"
+                android:paddingHorizontal="16dp"
+                android:text="Đáp án B"
+                android:textAllCaps="false"
+                android:textColor="@color/vl_text_primary"
+                android:textSize="15sp"
+                app:backgroundTint="@color/vl_surface"
+                app:cornerRadius="16dp"
+                app:strokeColor="@color/vl_border"
+                app:strokeWidth="1.5dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOption2"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/lato_bold"
+                android:gravity="start|center_vertical"
+                android:minHeight="54dp"
+                android:paddingHorizontal="16dp"
+                android:text="Đáp án C"
+                android:textAllCaps="false"
+                android:textColor="@color/vl_text_primary"
+                android:textSize="15sp"
+                app:backgroundTint="@color/vl_surface"
+                app:cornerRadius="16dp"
+                app:strokeColor="@color/vl_border"
+                app:strokeWidth="1.5dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOption3"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/lato_bold"
+                android:gravity="start|center_vertical"
+                android:minHeight="54dp"
+                android:paddingHorizontal="16dp"
+                android:text="Đáp án D"
+                android:textAllCaps="false"
+                android:textColor="@color/vl_text_primary"
+                android:textSize="15sp"
+                app:backgroundTint="@color/vl_surface"
+                app:cornerRadius="16dp"
+                app:strokeColor="@color/vl_border"
+                app:strokeWidth="1.5dp" />
+
+            <!-- Feedback Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/vl_green_soft"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvFeedbackTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lato_bold"
+                        android:text="Chính xác! 🎉"
+                        android:textColor="@color/vl_green_dark"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tvFeedbackDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/vl_text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Next Button -->
+    <LinearLayout
+        android:id="@+id/layoutNextArea"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="18dp"
+        android:visibility="gone">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNextQuestion"
+            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:fontFamily="@font/lato_bold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Tiếp tục"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:backgroundTint="@color/vl_green"
+            app:cornerRadius="16dp" />
+    </LinearLayout>
+
+    <!-- Quiz Result Screen -->
+    <LinearLayout
+        android:id="@+id/layoutQuizResult"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvResultEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏆"
+            android:textSize="64sp" />
+
+        <TextView
+            android:id="@+id/tvResultTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/lato_bold"
+            android:text="Xuất sắc!"
+            android:textColor="@color/vl_text_primary"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/tvResultScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/lato_bold"
+            android:text="Đúng 7 / 8 câu • +105 XP"
+            android:textColor="@color/vl_green_dark"
+            android:textSize="16sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetryQuiz"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="28dp"
+            android:fontFamily="@font/lato_bold"
+            android:text="Làm lại bài Quiz"
+            android:textAllCaps="false"
+            android:textColor="@color/vl_blue_dark"
+            android:textSize="15sp"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/vl_blue"
+            app:strokeWidth="1.5dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDoneQuiz"
+            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/lato_bold"
+            android:text="Hoàn thành"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:backgroundTint="@color/vl_green"
+            app:cornerRadius="14dp" />
+    </LinearLayout>
+</LinearLayout>
