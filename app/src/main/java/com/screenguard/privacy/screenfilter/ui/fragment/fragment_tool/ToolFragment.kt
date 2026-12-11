@@ -11,7 +11,10 @@ import com.screenguard.privacy.screenfilter.base.CommonVM
 import com.screenguard.privacy.screenfilter.databinding.FragmentPracticeBinding
 import com.screenguard.privacy.screenfilter.learning.data.repository.LearningRepository
 import com.screenguard.privacy.screenfilter.learning.data.seed.LearningSeedData
+import com.screenguard.privacy.screenfilter.learning.ui.alphabet.AlphabetActivity
 import com.screenguard.privacy.screenfilter.learning.ui.flashcard.FlashcardActivity
+import com.screenguard.privacy.screenfilter.learning.ui.hanzi.HanziPracticeActivity
+import com.screenguard.privacy.screenfilter.learning.ui.pronunciation.PronunciationActivity
 import com.screenguard.privacy.screenfilter.learning.ui.quiz.QuizActivity
 import com.screenguard.privacy.screenfilter.learning.ui.saved.SavedWordsActivity
 import com.screenguard.privacy.screenfilter.learning.ui.snap.SnapLearnActivity
@@ -38,6 +41,14 @@ class ToolFragment : BaseFragment<CommonVM, FragmentPracticeBinding>() {
             repository.setSelectedLanguage(next)
         }
 
+        binding.cardAlphabetMode.setOnClickListener {
+            val lang = repository.userStats.value.selectedLanguage
+            val intent = Intent(requireContext(), AlphabetActivity::class.java).apply {
+                putExtra(AlphabetActivity.EXTRA_LANGUAGE, lang)
+            }
+            startActivity(intent)
+        }
+
         binding.cardSnapLearnMode.setOnClickListener {
             startActivity(Intent(requireContext(), SnapLearnActivity::class.java))
         }
@@ -49,6 +60,18 @@ class ToolFragment : BaseFragment<CommonVM, FragmentPracticeBinding>() {
                 putExtra(FlashcardActivity.EXTRA_SRS_MODE, true)
             }
             startActivity(intent)
+        }
+
+        binding.cardPronunciationMode.setOnClickListener {
+            val lang = repository.userStats.value.selectedLanguage
+            val intent = Intent(requireContext(), PronunciationActivity::class.java).apply {
+                putExtra(PronunciationActivity.EXTRA_LANGUAGE, lang)
+            }
+            startActivity(intent)
+        }
+
+        binding.cardHanziWritingMode.setOnClickListener {
+            startActivity(Intent(requireContext(), HanziPracticeActivity::class.java))
         }
 
         binding.cardFlashcardMode.setOnClickListener {

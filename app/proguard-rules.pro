@@ -63,3 +63,9 @@
 
 -keep class kotlinx.coroutines.** { *; }
 -dontwarn kotlinx.coroutines.**
+
+# VietLingua Learning Entities, AI, Widget & Receivers
+-keep class com.screenguard.privacy.screenfilter.learning.data.entity.** { *; }
+-keep class com.screenguard.privacy.screenfilter.learning.ai.** { *; }
+-keep class com.screenguard.privacy.screenfilter.learning.widget.** { *; }
+-keep class com.screenguard.privacy.screenfilter.learning.reminder.** { *; }

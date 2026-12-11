@@ -1,5 +1,6 @@
 package com.screenguard.privacy.screenfilter.ui.feature.main
 
+import android.content.Intent
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
@@ -7,6 +8,8 @@ import com.screenguard.privacy.screenfilter.R
 import com.screenguard.privacy.screenfilter.base.BaseActivity
 import com.screenguard.privacy.screenfilter.databinding.ActivityMainBinding
 import com.screenguard.privacy.screenfilter.learning.data.repository.LearningRepository
+import com.screenguard.privacy.screenfilter.learning.ui.onboarding.OnboardingActivity
+import com.screenguard.privacy.screenfilter.learning.ui.onboarding.OnboardingPreferences
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -21,6 +24,11 @@ class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
     override fun getViewDataBinding(): ActivityMainBinding = ActivityMainBinding.inflate(layoutInflater)
 
     override fun initView() {
+        if (!OnboardingPreferences.isCompleted(this)) {
+            startActivity(Intent(this, OnboardingActivity::class.java))
+            finish()
+            return
+        }
         lifecycleScope.launch {
             learningRepository.ensureSeeded()
         }

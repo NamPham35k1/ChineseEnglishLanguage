@@ -1,6 +1,7 @@
 package com.screenguard.privacy.screenfilter
 
 import com.vifarmer.ads.lib.ads.app_open_ads.AppOpenManager
+import com.screenguard.privacy.screenfilter.learning.theme.ThemePreferences
 import com.screenguard.privacy.screenfilter.ui.defaut_ui.splash.SplashActivity
 import com.vifarmer.ads.lib.application.AdsApplication
 import dagger.hilt.android.HiltAndroidApp
@@ -14,6 +15,7 @@ class App : AdsApplication(){
     override fun onCreate() {
         super.onCreate()
         instance = this
+        ThemePreferences.applySavedTheme(this)
         AppOpenManager.getInstance().disableAppResumeWithActivity(SplashActivity::class.java)
 
     }

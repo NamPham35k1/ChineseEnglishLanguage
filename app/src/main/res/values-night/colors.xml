@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VietLingua Dark Mode Palette -->
+    <color name="vl_bg">#0F172A</color>
+    <color name="vl_surface">#1E293B</color>
+    <color name="vl_surface_alt">#273449</color>
+    <color name="vl_border">#334155</color>
+    <color name="vl_text_primary">#F1F5F9</color>
+    <color name="vl_text_secondary">#94A3B8</color>
+    <color name="vl_text_muted">#64748B</color>
+
+    <color name="vl_green">#58CC02</color>
+    <color name="vl_green_dark">#7BE028</color>
+    <color name="vl_green_soft">#1B3A14</color>
+
+    <color name="vl_blue">#1CB0F6</color>
+    <color name="vl_blue_dark">#54C8FF</color>
+    <color name="vl_blue_soft">#102E44</color>
+
+    <color name="vl_orange">#FF9600</color>
+    <color name="vl_orange_dark">#FFB84D</color>
+    <color name="vl_orange_soft">#3B2608</color>
+
+    <color name="vl_red">#FF6B6B</color>
+    <color name="vl_red_soft">#3F1518</color>
+
+    <color name="vl_purple">#D99BFF</color>
+    <color name="vl_purple_soft">#2D1B46</color>
+
+    <color name="vl_teal">#2CE5B6</color>
+    <color name="vl_teal_soft">#0D382F</color>
+</resources>

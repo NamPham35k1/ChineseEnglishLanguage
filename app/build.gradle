@@ -22,15 +22,15 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         def formattedDate = new Date().format('MM.dd.yyyy')
-        archivesBaseName = "APP37_Privacy_Display_Screen_Filter${versionName}_${formattedDate}"
+        archivesBaseName = "VietLingua_${versionName}_${formattedDate}"
     }
 
 
 
     buildTypes {
         release {
-            minifyEnabled false
-            shrinkResources false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
@@ -83,6 +83,10 @@ android {
         resources {
             excludes += '/META-INF/versions/9/OSGI-INF/MANIFEST.MF'
         }
+    }
+
+    lint {
+        disable 'NullSafeMutableLiveData'
     }
 }
 

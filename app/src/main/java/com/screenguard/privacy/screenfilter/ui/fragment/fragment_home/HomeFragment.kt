@@ -21,10 +21,13 @@ import com.screenguard.privacy.screenfilter.learning.data.repository.LearningRep
 import com.screenguard.privacy.screenfilter.learning.data.seed.LearningSeedData
 import com.screenguard.privacy.screenfilter.learning.reminder.ReminderPreferences
 import com.screenguard.privacy.screenfilter.learning.reminder.ReminderSetupDialog
+import com.screenguard.privacy.screenfilter.learning.theme.ThemePreferences
+import com.screenguard.privacy.screenfilter.learning.ui.alphabet.AlphabetActivity
 import com.screenguard.privacy.screenfilter.learning.ui.flashcard.FlashcardActivity
 import com.screenguard.privacy.screenfilter.learning.ui.home.TopicAdapter
 import com.screenguard.privacy.screenfilter.learning.ui.lesson.LessonDetailActivity
 import com.screenguard.privacy.screenfilter.learning.ui.quiz.QuizActivity
+import com.screenguard.privacy.screenfilter.learning.ui.search.SearchActivity
 import com.screenguard.privacy.screenfilter.learning.ui.snap.SnapLearnActivity
 import com.screenguard.privacy.screenfilter.learning.widget.StudyReminderWidgetProvider
 import dagger.hilt.android.AndroidEntryPoint
@@ -73,6 +76,15 @@ class HomeFragment : BaseFragment<CommonVM, FragmentHomeBinding>() {
         binding.rvTopics.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = topicAdapter
+        }
+
+        binding.tvQuickThemeIcon.text = if (ThemePreferences.isCurrentlyDark(requireContext())) "☀️" else "🌙"
+        binding.btnQuickThemeToggle.setOnClickListener {
+            ThemePreferences.toggleLightDark(requireContext())
+        }
+
+        binding.cardHomeSearch.setOnClickListener {
+            startActivity(Intent(requireContext(), SearchActivity::class.java))
         }
 
         binding.btnLangEn.setOnClickListener {
@@ -136,6 +148,14 @@ class HomeFragment : BaseFragment<CommonVM, FragmentHomeBinding>() {
         }
         binding.cardHomeReminder.setOnClickListener { openReminderSetup() }
         binding.btnConfigureReminder.setOnClickListener { openReminderSetup() }
+
+        binding.cardHomeAlphabet.setOnClickListener {
+            val lang = repository.userStats.value.selectedLanguage
+            val intent = Intent(requireContext(), AlphabetActivity::class.java).apply {
+                putExtra(AlphabetActivity.EXTRA_LANGUAGE, lang)
+            }
+            startActivity(intent)
+        }
 
         if (requireActivity().intent?.getBooleanExtra(StudyReminderWidgetProvider.EXTRA_OPEN_REMINDER_DIALOG, false) == true) {
             requireActivity().intent?.removeExtra(StudyReminderWidgetProvider.EXTRA_OPEN_REMINDER_DIALOG)

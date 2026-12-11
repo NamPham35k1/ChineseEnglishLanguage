@@ -44,6 +44,27 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
+            <!-- Quick Theme Toggle -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnQuickThemeToggle"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                app:cardBackgroundColor="@color/vl_surface"
+                app:cardCornerRadius="17dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/vl_border"
+                app:strokeWidth="1dp">
+
+                <TextView
+                    android:id="@+id/tvQuickThemeIcon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="🌙"
+                    android:textSize="15sp" />
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Streak Badge -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="wrap_content"
@@ -85,6 +106,28 @@
                     android:textSize="13sp" />
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
+
+        <!-- Quick Search Bar -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardHomeSearch"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/vl_surface"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/vl_border"
+            app:strokeWidth="1.5dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="14dp"
+                android:text="🔍 Tra từ nhanh Anh / Trung / Pinyin / Hán Việt..."
+                android:textColor="@color/vl_text_muted"
+                android:textSize="13sp" />
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Language Switcher Toggle -->
         <com.google.android.material.card.MaterialCardView
@@ -206,15 +249,22 @@
                         android:id="@+id/btnQuickFlashcard"
                         style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_weight="1"
+                        android:layout_height="42dp"
+                        android:layout_weight="1.2"
+                        android:ellipsize="end"
                         android:fontFamily="@font/lato_bold"
+                        android:insetLeft="0dp"
                         android:insetTop="0dp"
+                        android:insetRight="0dp"
                         android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingHorizontal="6dp"
                         android:text="🃏 Flashcard"
                         android:textAllCaps="false"
                         android:textColor="@color/vl_green_dark"
-                        android:textSize="13sp"
+                        android:textSize="12sp"
                         app:backgroundTint="@color/white"
                         app:cornerRadius="12dp" />
 
@@ -222,12 +272,19 @@
                         android:id="@+id/btnQuickQuiz"
                         style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="0.9"
+                        android:ellipsize="end"
                         android:fontFamily="@font/lato_bold"
+                        android:insetLeft="0dp"
                         android:insetTop="0dp"
+                        android:insetRight="0dp"
                         android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingHorizontal="6dp"
                         android:text="🎯 Quiz"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
@@ -239,12 +296,19 @@
                         android:id="@+id/btnQuickAiCamera"
                         style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="8dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
                         android:layout_weight="1"
+                        android:ellipsize="end"
                         android:fontFamily="@font/lato_bold"
+                        android:insetLeft="0dp"
                         android:insetTop="0dp"
+                        android:insetRight="0dp"
                         android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingHorizontal="6dp"
                         android:text="📷 AI Ảnh"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
@@ -331,6 +395,75 @@
                     android:textSize="12sp"
                     app:backgroundTint="@color/vl_orange_soft"
                     app:cornerRadius="10dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Alphabet & Pinyin Foundation Quick Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardHomeAlphabet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/vl_surface"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/vl_border"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    app:cardBackgroundColor="@color/vl_blue_soft"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="🔤"
+                        android:textSize="22sp" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lato_bold"
+                        android:text="Bảng chữ cái &amp; Phát âm nền tảng"
+                        android:textColor="@color/vl_text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvHomeAlphabetSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="A–Z (IPA) &amp; Pinyin Tiếng Trung • Chạm để nghe"
+                        android:textColor="@color/vl_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
+                    android:text="Mở →"
+                    android:textColor="@color/vl_blue_dark"
+                    android:textSize="12sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

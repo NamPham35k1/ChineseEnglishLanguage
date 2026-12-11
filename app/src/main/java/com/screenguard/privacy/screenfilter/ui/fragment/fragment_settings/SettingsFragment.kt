@@ -1,5 +1,7 @@
 package com.screenguard.privacy.screenfilter.ui.fragment.fragment_settings
 
+import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
@@ -7,6 +9,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
+import com.screenguard.privacy.screenfilter.BuildConfig
 import com.screenguard.privacy.screenfilter.R
 import com.screenguard.privacy.screenfilter.base.BaseFragment
 import com.screenguard.privacy.screenfilter.base.CommonVM
@@ -15,6 +18,7 @@ import com.screenguard.privacy.screenfilter.learning.ai.AiApiKeyDialog
 import com.screenguard.privacy.screenfilter.learning.ai.AiPreferences
 import com.screenguard.privacy.screenfilter.learning.data.repository.LearningRepository
 import com.screenguard.privacy.screenfilter.learning.data.seed.LearningSeedData
+import com.screenguard.privacy.screenfilter.learning.theme.ThemePreferences
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -34,6 +38,20 @@ class SettingsFragment : BaseFragment<CommonVM, FragmentProgressBinding>() {
         binding.btnGoal10.setOnClickListener { repository.setDailyGoal(10) }
         binding.btnGoal15.setOnClickListener { repository.setDailyGoal(15) }
         binding.btnGoal20.setOnClickListener { repository.setDailyGoal(20) }
+
+        updateThemeButtons()
+        binding.btnThemeLight.setOnClickListener {
+            ThemePreferences.setThemeMode(requireContext(), ThemePreferences.MODE_LIGHT)
+            updateThemeButtons()
+        }
+        binding.btnThemeDark.setOnClickListener {
+            ThemePreferences.setThemeMode(requireContext(), ThemePreferences.MODE_DARK)
+            updateThemeButtons()
+        }
+        binding.btnThemeSystem.setOnClickListener {
+            ThemePreferences.setThemeMode(requireContext(), ThemePreferences.MODE_SYSTEM)
+            updateThemeButtons()
+        }
 
         binding.switchSlowTts.setOnCheckedChangeListener { _, isChecked ->
             repository.setTtsSlowMode(isChecked)
@@ -57,6 +75,43 @@ class SettingsFragment : BaseFragment<CommonVM, FragmentProgressBinding>() {
                     }
                 }
                 .setNegativeButton("Hủy", null)
+                .show()
+        }
+
+        binding.tvAppVersion.text = "VietLingua • Phiên bản ${BuildConfig.VERSION_NAME}"
+
+        binding.btnRateApp.setOnClickListener {
+            val pkg = requireContext().packageName
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")))
+            } catch (_: Exception) {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg")))
+            }
+        }
+
+        binding.btnShareApp.setOnClickListener {
+            val pkg = requireContext().packageName
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, "VietLingua — Học Tiếng Anh & Tiếng Trung")
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Mình đang học Tiếng Anh & Tiếng Trung trên app VietLingua rất hay! Tải thử nhé: https://play.google.com/store/apps/details?id=$pkg"
+                )
+            }
+            startActivity(Intent.createChooser(shareIntent, "Chia sẻ VietLingua"))
+        }
+
+        binding.btnPrivacyPolicy.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("🔒 Chính sách bảo mật")
+                .setMessage(
+                    "• Toàn bộ tiến độ học, điểm XP, từ vựng đã lưu và lịch nhắc học được lưu trữ cục bộ ngay trên thiết bị của bạn.\n\n" +
+                        "• Quyền Micro (RECORD_AUDIO) chỉ được dùng khi bạn chủ động bấm luyện nói chấm điểm phát âm; app không ghi âm ngầm.\n\n" +
+                        "• Ảnh chụp trong tính năng AI Camera chỉ được dùng để nhận diện từ vựng khi bạn chọn gửi phân tích, không lưu trữ trên máy chủ của chúng tôi.\n\n" +
+                        "• Bạn có thể đặt lại toàn bộ dữ liệu học tập bất kỳ lúc nào trong mục Cài đặt."
+                )
+                .setPositiveButton("Đã hiểu", null)
                 .show()
         }
     }
@@ -134,6 +189,25 @@ class SettingsFragment : BaseFragment<CommonVM, FragmentProgressBinding>() {
             val selected = value == goal
             btn.setBackgroundColor(
                 ContextCompat.getColor(ctx, if (selected) R.color.vl_green else R.color.vl_surface)
+            )
+            btn.setTextColor(
+                ContextCompat.getColor(ctx, if (selected) R.color.white else R.color.vl_text_primary)
+            )
+        }
+    }
+
+    private fun updateThemeButtons() {
+        val ctx = requireContext()
+        val current = ThemePreferences.getThemeMode(ctx)
+        val pairs: List<Pair<MaterialButton, Int>> = listOf(
+            binding.btnThemeLight to ThemePreferences.MODE_LIGHT,
+            binding.btnThemeDark to ThemePreferences.MODE_DARK,
+            binding.btnThemeSystem to ThemePreferences.MODE_SYSTEM
+        )
+        pairs.forEach { (btn, mode) ->
+            val selected = mode == current
+            btn.setBackgroundColor(
+                ContextCompat.getColor(ctx, if (selected) R.color.vl_blue else R.color.vl_surface)
             )
             btn.setTextColor(
                 ContextCompat.getColor(ctx, if (selected) R.color.white else R.color.vl_text_primary)
